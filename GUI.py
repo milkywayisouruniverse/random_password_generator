@@ -1,7 +1,7 @@
 import string
 import random
-import tkinter as tk
-from tkinter import messagebox
+import ttkbootstrap as tb
+from ttkbootstrap.constants import *
 
 def generate_password():
     try:
@@ -9,7 +9,7 @@ def generate_password():
         if length <= 0:
             raise ValueError
     except ValueError:
-        messagebox.showerror("Invalid Input", "Please enter a positive number for length.")
+        tb.Messagebox.show_error("Please enter a positive number for length.", "Invalid Input")
         return
 
     characters = string.ascii_letters + string.digits + string.punctuation
@@ -19,35 +19,31 @@ def generate_password():
 def copy_password():
     gui.clipboard_clear()
     gui.clipboard_append(password_var.get())
-    messagebox.showinfo("Copied", "Password copied to clipboard!")
+    tb.Messagebox.show_info("Password copied to clipboard!", "Copied")
 
-# GUI window
-gui = tk.Tk()
+# GUI
+gui = tb.Window(themename="cyborg")  # Try: "minty", "superhero", "solar", "darkly"
 gui.title("🔐 Random Password Generator")
-gui.geometry("450x250")
-gui.resizable(False, False)
-gui.config(bg="#1a1a2e")
+gui.geometry("460x260")
 
-title = tk.Label(gui, text="🔒 Create Strong Password", font=("Arial", 16, "bold"), bg="#1a1a2e", fg="#eaeaea")
-title.pack(pady=10)
+title = tb.Label(gui, text="🔒 Create Strong Password", font=("Arial", 18, "bold"))
+title.pack(pady=12)
 
-frame = tk.Frame(gui, bg="#1a1a2e")
-frame.pack(pady=5)
+frame = tb.Frame(gui)
+frame.pack(pady=8)
 
-tk.Label(frame, text="Enter Password Length:", font=("Arial", 12), bg="#1a1a2e", fg="#eaeaea").grid(row=0, column=0, padx=5)
-length_entry = tk.Entry(frame, font=("Arial", 12), width=10)
+tb.Label(frame, text="Enter Password Length:", font=("Arial", 12)).grid(row=0, column=0, padx=5)
+length_entry = tb.Entry(frame, font=("Arial", 12), width=10)
 length_entry.grid(row=0, column=1, padx=5)
 
-generate_btn = tk.Button(gui, text="Generate Password", font=("Arial", 12, "bold"),
-                         bg="#0f3460", fg="white", command=generate_password)
+generate_btn = tb.Button(gui, text="Generate Password", bootstyle=PRIMARY, command=generate_password, width=25)
 generate_btn.pack(pady=10)
 
-password_var = tk.StringVar()
-password_entry = tk.Entry(gui, textvariable=password_var, font=("Arial", 13), width=35)
+password_var = tb.StringVar()
+password_entry = tb.Entry(gui, textvariable=password_var, font=("Arial", 13), width=40)
 password_entry.pack(pady=5)
 
-copy_btn = tk.Button(gui, text="Copy", font=("Arial", 11, "bold"),
-                      bg="#e94560", fg="white", command=copy_password)
+copy_btn = tb.Button(gui, text="Copy", bootstyle=DANGER, command=copy_password, width=15)
 copy_btn.pack(pady=10)
 
 gui.mainloop()
